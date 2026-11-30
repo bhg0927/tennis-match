@@ -215,6 +215,22 @@ img { max-width: 100%; display: block; }
 .price td:first-child { font-weight: 700; text-align: left; color: var(--green); }
 .price tbody tr:last-child td { border-bottom: 0; }
 .price tbody tr:hover { background: #fff6f1; }
+.price__title { font-size: 20px; font-weight: 900; margin: 36px 0 14px; color: var(--green); }
+.price__title small { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.section__head + .price__title { margin-top: 0; }
+.price__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.price td[rowspan] { background: #f7f5f1; vertical-align: middle; }
+.price--compact { min-width: 0; }
+.price--main tbody tr:nth-child(even) td:first-child { font-weight: 400; text-align: center; color: inherit; }
+.price--main td[rowspan] { border-right: 1px solid var(--line); }
+.note a { color: var(--clay); font-weight: 700; }
+.card ul li + li { margin-top: 2px; }
+.note a { white-space: nowrap; }
+@media (max-width: 760px) {
+  .price__grid { grid-template-columns: 1fr; gap: 0; }
+  .price { min-width: 0; font-size: 14px; }
+  .price th, .price td { padding: 13px 8px; }
+}
 .note { margin-top: 16px; color: var(--muted); font-size: 14px; text-align: center; }
 
 /* ---------- 시설 ---------- */
