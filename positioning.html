@@ -47,8 +47,8 @@
   <p class="sub">선수를 드래그해서 옮기세요. 선수를 <b>탭</b>하면 그 선수가 공을 치는 사람(타구자)이 됩니다.</p>
 
   <div class="seg" id="modeSeg">
-    <button data-mode="singles" class="on">단식</button>
-    <button data-mode="doubles">복식</button>
+    <button data-mode="doubles" class="on">복식</button>
+    <button data-mode="singles">단식</button>
   </div>
 
   <div class="courtbox">
@@ -130,7 +130,7 @@
   const clone = o => JSON.parse(JSON.stringify(o));
 
   const state = {
-    mode:'singles',
+    mode:'doubles',
     reach:2,
     noShort:false,
     players:{singles:clone(DEFAULTS.singles), doubles:clone(DEFAULTS.doubles)},
