@@ -12,15 +12,16 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-  .wrap{max-width:480px;margin:0 auto;padding:12px 12px 32px}
-  h1{font-size:18px;margin:4px 0 2px}
+  .wrap{max-width:480px;margin:0 auto;padding:8px 12px 32px}
+  h1{font-size:17px;margin:0 0 2px}
   .sub{font-size:12px;color:var(--muted);margin:0 0 10px}
   .seg{display:flex;background:var(--panel);border-radius:12px;padding:4px;gap:4px}
-  .seg button{flex:1;border:0;border-radius:9px;padding:10px 0;font-size:15px;font-weight:600;
+  .seg button{flex:1;border:0;border-radius:9px;padding:8px 0;font-size:15px;font-weight:600;
     background:transparent;color:var(--muted)}
   .seg button.on{background:var(--accent);color:#1b2410}
-  .courtbox{margin-top:10px;background:#1f5c3a;border-radius:14px;overflow:hidden;position:relative}
-  svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+  .courtbox{margin-top:8px;background:#2f7a4d;border-radius:14px;overflow:hidden;position:relative}
+  svg{display:block;margin:0 auto;height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:300px;width:auto;max-width:100%;
+    touch-action:none;user-select:none;-webkit-user-select:none}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
   .stat{background:var(--panel);border-radius:10px;padding:8px;text-align:center}
   .stat b{display:block;font-size:18px}
@@ -52,7 +53,7 @@
   </div>
 
   <div class="courtbox">
-    <svg id="court" viewBox="-8 -16 16 32" xmlns="http://www.w3.org/2000/svg">
+    <svg id="court" viewBox="-7.5 -14.8 15 29.6" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <filter id="sh" x="-50%" y="-50%" width="200%" height="200%">
           <feDropShadow dx="0" dy="0.08" stdDeviation="0.12" flood-opacity="0.5"/>
@@ -107,7 +108,7 @@
   // ===== 코트 규격 (m) =====
   const HW_D = 10.97/2, HW_S = 8.23/2, HL = 23.77/2, SV = 6.40;
   const POST = HW_D + 0.914;
-  const XLIM = 7.5, YLIM = 15.5;
+  const XLIM = 7.0, YLIM = 14.3;
   const NS = 'http://www.w3.org/2000/svg';
 
   const svg = document.getElementById('court');
@@ -183,7 +184,7 @@
   // ===== 코트 그리기 =====
   function drawBase(){
     gBase.innerHTML='';
-    el('rect',{x:-8,y:-16,width:16,height:32,fill:'#2f7a4d'},gBase);
+    el('rect',{x:-7.5,y:-14.8,width:15,height:29.6,fill:'#2f7a4d'},gBase);
     el('rect',{x:-HW_D,y:-HL,width:HW_D*2,height:HL*2,fill:'#2b6cb0'},gBase);
     const L = {stroke:'#fff','stroke-width':0.08,fill:'none'};
     el('rect',Object.assign({x:-HW_D,y:-HL,width:HW_D*2,height:HL*2},L),gBase);
@@ -203,8 +204,8 @@
     el('line',{x1:-POST,y1:0,x2:POST,y2:0,stroke:'#f2f2f2','stroke-width':0.16,'stroke-dasharray':'0.25 0.08'},gBase);
     el('circle',{cx:-POST,cy:0,r:0.15,fill:'#ddd'},gBase);
     el('circle',{cx:POST,cy:0,r:0.15,fill:'#ddd'},gBase);
-    const t1 = el('text',{x:-7.7,y:-15.3,fill:'rgba(255,255,255,.55)','font-size':0.6},gBase); t1.textContent='상대 코트';
-    const t2 = el('text',{x:-7.7,y:15.7,fill:'rgba(255,255,255,.55)','font-size':0.6},gBase); t2.textContent='우리 코트';
+    const t1 = el('text',{x:-7.3,y:-14.2,fill:'rgba(255,255,255,.55)','font-size':0.6},gBase); t1.textContent='상대 코트';
+    const t2 = el('text',{x:-7.3,y:14.6,fill:'rgba(255,255,255,.55)','font-size':0.6},gBase); t2.textContent='우리 코트';
   }
 
   // ===== 기하 계산 =====
